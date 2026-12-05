@@ -77,7 +77,7 @@ ClaudeBar has **no login screen of its own** — third-party apps are not allowe
    - If you never use the CLI (you're a Claude.ai web/app user), installing it **just once for the login** is enough. ClaudeBar reports account-wide usage from the server, including your web/app activity
    - API-key-only users are out of scope: those accounts have no 5-hour or weekly plan limits to show
 2. **Launch ClaudeBar** → `–% ✳` appears. Open the panel and you'll see "credentials not found" with a **Log in to Claude Code** button
-3. The button runs `claude /login` in Terminal → the **official Claude login page** opens in your browser; sign in with your Pro/Max account
+3. The button runs `claude /login` in Terminal → the **official Claude login page** opens in your browser; sign in with your Pro/Max/Ultra account
 4. On the next refresh (every 5 minutes by default, or ↻ in the panel) your usage appears
 5. macOS may ask once for folder access — allow it (no Keychain prompt will appear)
 

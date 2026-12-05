@@ -225,6 +225,33 @@ final class PlanAndSessionTests: XCTestCase {
         XCTAssertEqual(try UsageParser.parse(json).snapshot.weeklyFableAllowancePercent, 50)
     }
 
+    // 実物の Ultra（2026-12-05 実データ・CLI 2.1.337）: 5時間枠が無く、session 行が無いぶん
+    // Fable の行が1つ前にずれて limit_index が 1 になる。それでも「最大 50%」が読める
+    func testRealUltraResponse() throws {
+        let json = """
+        {
+            "five_hour": null,
+            "seven_day": { "utilization": 0, "resets_at": "2026-12-10T01:00:00.151779+00:00" },
+            "seven_day_opus": null,
+            "limits": [
+                { "kind": "weekly_all", "group": "weekly", "percent": 0,
+                  "resets_at": "2026-12-10T01:00:00.151779+00:00", "scope": null, "is_active": true },
+                { "kind": "weekly_scoped", "group": "weekly", "percent": 0,
+                  "resets_at": "2026-12-10T01:00:00.152007+00:00",
+                  "scope": { "model": { "id": null, "display_name": "Fable" }, "surface": null },
+                  "is_active": false }
+            ],
+            "weekly_scoped_shares": [ { "limit_index": 1, "used_percent_of_weekly": 0, "allowance_percent_of_weekly": 50 } ]
+        }
+        """.data(using: .utf8)!
+        let (snapshot, fableLabel) = try UsageParser.parse(json)
+        XCTAssertNil(snapshot.session)
+        XCTAssertEqual(snapshot.weeklyAll?.utilization, 0)
+        XCTAssertEqual(snapshot.weeklyFable?.utilization, 0)
+        XCTAssertEqual(fableLabel, "Fable")
+        XCTAssertEqual(snapshot.weeklyFableAllowancePercent, 50)
+    }
+
     // API の 00:59:59.9 を公式画面と同じ 01:00 に揃える
     func testResetTimeRoundsToNearestMinute() {
         let date = Date(timeIntervalSince1970: 3599.9)

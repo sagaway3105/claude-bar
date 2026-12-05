@@ -97,7 +97,9 @@ enum UsageParser {
 
     /// セッション（5時間）枠。**nil は「このプランに5時間制限が無い」を意味する**（Ultra の認証済みアカウント等）。
     /// 未使用のセッションは `{utilization: 0, resets_at: null}` で返り、limits[] にも session 行がある（実データ）。
-    /// 実物の Ultra の応答は未確認なので、どちらの形でも枠なしと判定する
+    /// 実物の Ultra は `five_hour: null` で、limits[] にも session 行が無い（2026-12-05 実データ。CLI 2.1.337）。
+    /// 確認前の Ultra には5時間枠が残るので、プラン名ではなく応答の形で判定する。
+    /// 「five_hour は空で session 行も無い」形も念のため枠なしとする
     private static func sessionWindow(_ response: OAuthUsageResponse) -> UsageWindow? {
         guard let session = window(response.fiveHour) else {
             return limitWindow(response, kind: "session")
