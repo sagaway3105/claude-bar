@@ -3,8 +3,9 @@ import Foundation
 /// 契約プラン名の判定。Claude Code が `~/.claude.json` の `oauthAccount` に保存している
 /// 組織タイプとレート制限ティアから、公式の料金ページと同じ名前を決める。
 ///
-/// 2026-10 に旧 Max 20x 相当が Ultra になった（claude.com/pricing）。CLI 2.1.316 の内部値は
-/// まだ `claude_max` + `default_claude_max_20x` のままなので、ティアでも Ultra と判定する。
+/// 2026-10 に旧 Max 20x 相当が Ultra になった（claude.com/pricing）。CLI 2.1.337 の内部値は
+/// まだ `claude_max` + `default_claude_max_20x` のままなので、ティアでも Ultra と判定する
+/// （2026-12-05 に Ultra の実アカウントで確認）。
 enum ClaudePlan {
     static func displayName(organizationType: String?, rateLimitTier: String?) -> String? {
         guard let type = organizationType?.lowercased(), !type.isEmpty else { return nil }
